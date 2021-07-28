@@ -360,6 +360,8 @@ BEGIN_EVENT_TABLE(MainFrame, wxFrame)
 	EVT_GRID_CELL_LEFT_DCLICK(MainFrame::GridDoubleClickEvent)
 	EVT_GRID_CELL_LEFT_CLICK(MainFrame::GridLeftClickEvent)
 	EVT_GRID_CELL_CHANGED(MainFrame::GridCellChangeEvent)
+
+	EVT_CLOSE(MainFrame::OnClose)
 END_EVENT_TABLE();
 
 //==========================================================================
@@ -1176,4 +1178,12 @@ void MainFrame::UpdatePlotDisplays()
 	individualPhasePlot->UpdateDisplay();
 	totalAmplitudePlot->UpdateDisplay();
 	totalPhasePlot->UpdateDisplay();
+}
+
+void MainFrame::OnClose(wxCloseEvent& event)
+{
+	if (!IsActive())
+		wxQueueEvent(this, new wxActivateEvent());// fix for application not closing if closed from taskbar when not focused; see https://forums.wxwidgets.org/viewtopic.php?t=43498
+
+	event.Skip();
 }

@@ -137,6 +137,8 @@ private:
 	void GridDoubleClickEvent(wxGridEvent &event);
 	void GridLeftClickEvent(wxGridEvent &event);
 	void GridCellChangeEvent(wxGridEvent &event);
+
+	void OnClose(wxCloseEvent& event);
 	// End event handlers-------------------------------------------------
 
 	void UpdateSingleCursorValue(const unsigned int &row, double value,
