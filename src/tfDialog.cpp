@@ -56,7 +56,7 @@ void TFDialog::CreateControls(const wxString &numerator, const wxString &denomin
 
 	SetSizerAndFit(topSizer);
 	SetMaxSize(wxSize(-1, GetSize().GetY()));
-	SetMinSize(wxSize(400, GetSize().GetY()));
+	SetMinSize(wxSize(FromDIP(400), GetSize().GetY()));
 
 	// Required to call this after adjusting min and max sizes in order
 	// for the dialog to center properly

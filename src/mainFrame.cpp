@@ -109,10 +109,10 @@ void MainFrame::CreateControls()
 
 	SetXLabels();
 
-	mainSplitter->SplitHorizontally(upperPanel, lowerPanel, 500);
+	mainSplitter->SplitHorizontally(upperPanel, lowerPanel, FromDIP(500));
 	mainSplitter->SetSize(GetClientSize());
 	mainSplitter->SetSashGravity(1.0);
-	mainSplitter->SetMinimumPaneSize(255);
+	mainSplitter->SetMinimumPaneSize(FromDIP(255));
 
 	SetSizerAndFit(topSizer);
 	mainSplitter->SetSashPosition(mainSplitter->GetSashPosition(), false);
@@ -144,7 +144,7 @@ LibPlot2D::PlotRenderer* MainFrame::CreatePlotArea(wxWindow *parent, LibPlot2D::
 	assert(wxGLCanvas::IsDisplaySupported(displayAttributes));
 	LibPlot2D::PlotRenderer *plotArea = new LibPlot2D::PlotRenderer(guiInterface, *parent, wxID_ANY, displayAttributes);
 
-	plotArea->SetMinSize(wxSize(500, 200));
+	plotArea->SetMinSize(FromDIP(wxSize(500, 200)));
 	plotArea->SetMajorGridOn();
 	plotArea->SetXLogarithmic(true);
 	plotArea->SetCurveQuality(LibPlot2D::PlotRenderer::CurveQuality::HighWrite);

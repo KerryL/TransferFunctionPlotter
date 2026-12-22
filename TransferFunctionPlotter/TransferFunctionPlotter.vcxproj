@@ -150,6 +150,11 @@
       <AdditionalIncludeDirectories>$(WXWIN)/include</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <None Include="..\res\tfPlotter.ico" />
   </ItemGroup>
