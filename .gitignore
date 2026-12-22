@@ -2,8 +2,7 @@
 Debug/
 Release/
 ipch/
-DataPlotter/Debug
-DataPlotter/Release
+.vs/
 
 *.suo
 *.sdf
